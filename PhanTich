@@ -1,0 +1,9 @@
+# Phân tích: So sánh JSON Log và Text Log
+
+2 lý do JSON log vượt trội hơn Text log khi đẩy lên các hệ thống monitor (ELK/Datadog):
+
+1. **Dễ dàng phân tích và lập chỉ mục (Easy Parsing & Indexing):**
+   Các hệ thống như ELK hoặc Datadog có thể tự động nhận diện và phân tách cấu trúc JSON thành các trường (fields) riêng biệt như `level`, `timestamp`, `requestId`. Nhờ đó, người quản trị có thể tìm kiếm, lọc chính xác theo từng trường thay vì phải viết các biểu thức chính quy (Regex) phức tạp và tốn hiệu năng để bóc tách một dòng Text log thô.
+
+2. **Hỗ trợ gom nhóm dữ liệu và dựng biểu đồ trực quan (Aggregation & Visualization):**
+   Vì dữ liệu đã được định hình theo các trường rõ ràng, các công cụ giám sát có thể dễ dàng thực hiện gom nhóm (aggregate) dữ liệu. Từ đó, lập trình viên có thể nhanh chóng xây dựng các dashboard theo thời gian thực (real-time charts) để theo dõi tần suất lỗi, biểu đồ xu hướng lỗi, hoặc đo lường hiệu năng hệ thống một cách trực quan.
